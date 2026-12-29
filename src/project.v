@@ -16,16 +16,19 @@ module tt_um_i_oeng_protocol_emulator (
     input  wire       rst_n     // reset_n - low to reset
 );
 
-  reg [2:0] count;   // 3-bit counter, like a 74HC393
-  reg       led;     // one flip flop that remembers the LED state
+  reg  [7:0] count;                // counts clocks since the last flip
+  reg        led;                  // one flip flop that remembers the LED state
+  wire [7:0] last = ui_in - 8'd1;  // ui_in = 0 wraps to 255, so the period becomes 256
 
   always @(posedge clk) begin
     if (!rst_n) begin
       count <= 0;
       led   <= 0;
+    end else if (count >= last) begin  // >= so a period lowered mid-count applies at once
+      count <= 0;
+      led   <= ~led;
     end else begin
       count <= count + 1;
-      if (count == 7) led <= ~led;   // flip every 8 clocks
     end
   end
 
@@ -33,6 +36,6 @@ module tt_um_i_oeng_protocol_emulator (
   assign uio_out = 0;
   assign uio_oe  = 0;
 
-  wire _unused = &{ena, ui_in, uio_in, 1'b0};
+  wire _unused = &{ena, uio_in, 1'b0};
 
 endmodule

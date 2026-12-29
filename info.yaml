@@ -23,17 +23,17 @@ project:
 # This section is for the datasheet/website. Use descriptive names (e.g., RX, TX, MOSI, SCL, SEG_A, etc.).
 pinout:
   # Inputs
-  ui[0]: ""
-  ui[1]: ""
-  ui[2]: ""
-  ui[3]: ""
-  ui[4]: ""
-  ui[5]: ""
-  ui[6]: ""
-  ui[7]: ""
+  ui[0]: "PERIOD[0]"
+  ui[1]: "PERIOD[1]"
+  ui[2]: "PERIOD[2]"
+  ui[3]: "PERIOD[3]"
+  ui[4]: "PERIOD[4]"
+  ui[5]: "PERIOD[5]"
+  ui[6]: "PERIOD[6]"
+  ui[7]: "PERIOD[7]"
 
   # Outputs
-  uo[0]: ""
+  uo[0]: "LED"
   uo[1]: ""
   uo[2]: ""
   uo[3]: ""

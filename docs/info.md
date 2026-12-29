@@ -1,20 +1,11 @@
-<!---
-
-This file is used to generate your project datasheet. Please fill in the information below and delete any unused
-sections.
-
-You can also include images in this folder and reference them in the markdown. Each image must be less than
-512 kb in size, and the combined size of all images must be less than 1 MB.
--->
-
 ## How it works
 
-Explain how your project works
+An LED on `uo[0]` blinks at a rate set by the inputs. An 8 bit counter counts clock cycles; when it reaches the period on `ui[7:0]`, the LED flips and the counter starts again. So the LED changes every `ui_in` clocks, and `ui_in = 0` means 256 clocks. Lowering the period while the counter is running takes effect on the next clock.
+
+This is the first step toward a programmable protocol emulator: the hardware stays the same, and the inputs decide what it does.
 
 ## How to test
 
-Explain how to use your project
+Set the period on `ui[7:0]`, release reset, and watch `uo[0]`. At normal clock speeds the blink is far too fast to see, so use a very slow clock or a logic analyzer.
 
-## External hardware
-
-List external hardware used in your project (e.g. PMOD, LED display, etc), if any
+In simulation: `cd test && make -B`.
